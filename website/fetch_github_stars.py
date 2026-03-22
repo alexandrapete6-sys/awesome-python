@@ -139,7 +139,7 @@ def main() -> None:
     now_iso = now.isoformat()
     total_batches = (len(to_fetch) + BATCH_SIZE - 1) // BATCH_SIZE
 
-    with httpx.Client(
+    with http.Client(
         headers={"Authorization": f"bearer {token}", "Content-Type": "application/json"},
         transport=httpx.HTTPTransport(retries=2),
         timeout=30,
